@@ -39,7 +39,7 @@
         }
     },
     "scripts": {
-        "start": "apache2-foreground",
+        "start": "php artisan migrate --force && apache2-foreground",
         "setup": [
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",

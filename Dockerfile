@@ -40,3 +40,5 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 10000
+
+CMD ["composer", "start"]
