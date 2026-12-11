@@ -18,12 +18,11 @@ RUN apt-get update \
         libicu-dev \
         libjpeg62-turbo-dev \
         libonig-dev \
-        libpq-dev \
         libpng-dev \
         libzip-dev \
         unzip \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j"$(nproc)" bcmath gd intl mbstring pdo_mysql pdo_pgsql pgsql zip \
+    && docker-php-ext-install -j"$(nproc)" bcmath gd intl mbstring pdo_mysql zip \
     && a2enmod headers rewrite \
     && sed -i 's/^Listen 80$/Listen 10000/' /etc/apache2/ports.conf \
     && rm -rf /var/lib/apt/lists/*
